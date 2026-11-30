@@ -67,8 +67,12 @@ export default function Music() {
                   <span><strong className="text-gray-900 dark:text-white">Classical guitar</strong> — arranging covers and playing for fun.</span>
                 </li>
                 <li className="flex gap-3">
-                  <span aria-hidden="true">🎹</span>
-                  <span><strong className="text-gray-900 dark:text-white">Piano</strong> — the other half of the practice routine.</span>
+                  <span aria-hidden="true">🎸</span>
+                  <span><strong className="text-gray-900 dark:text-white">Bass Guitar</strong> — do love a good slap song.</span>
+                </li>
+                <li className="flex gap-3">
+                  <span aria-hidden="true">🎻</span>
+                  <span><strong className="text-gray-900 dark:text-white">Cello</strong> — appreciating the classics.</span>
                 </li>
                 <li className="flex gap-3">
                   <span aria-hidden="true">🎤</span>
