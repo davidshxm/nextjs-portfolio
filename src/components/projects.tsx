@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Image from "next/image";
+import Equalizer from "@/components/Equalizer";
 
 interface Project {
   id: string;
@@ -20,12 +21,11 @@ export default function ProjectsPage() {
     { 
       id: "coocoo",
       name: "CooCoo", 
-      tech: "Flutter, Flask, Python", 
+      tech: "Flutter, Python, Flask, C++, Dart, CMake", 
       link: "https://devpost.com/software/coocoo",
       description: [
-        "Developed an app that detects and flags potential misinformation in real-time conversations.",
-        "Utilized Dart for front-end and Flask for local server processing.",
-        "Leveraged Python for backend scripting and integrated C++ for performance-critical tasks."
+        "Built a real-time misinformation-detection app auditing live speech, with a Python/Flask backend and a high-performance C++ processing engine integrated via CMake.",
+        "Cut latency by 93% by bypassing standard Flutter MethodChannels for the speech-processing path."
       ],
       image: "/images/CooCoo.png" 
     },
@@ -34,7 +34,10 @@ export default function ProjectsPage() {
       name: "BodySync", 
       tech: "Python, MediaPipe, OpenCV, Flask, HTML", 
       link: "https://github.com/davidshxm/BodySync",
-      description: ["Computer vision software that analyzes posture and movement in real-time for physical therapy."],
+      description: [
+        "Built a Flask-backed rehabilitative app for at-home exercise monitoring, with a real-time pose-estimation pipeline achieving 97.5% posture-detection accuracy.",
+        "Implemented pose estimation using vector geometry to calculate joint angles, streaming low-latency video through an accessible UI for patients with mobility constraints."
+      ],
       image: "/images/BodySync.png" 
     },
     { 
@@ -112,7 +115,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <section id="projects" className="relative py-20 md:py-32 bg-gradient-to-b from-indigo-50/40 via-purple-50/30 to-amber-50/30 overflow-hidden">
+    <section id="projects" className="relative py-20 md:py-28 bg-gradient-to-b from-indigo-50/40 via-purple-50/30 to-amber-50/30 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 overflow-hidden scroll-mt-24">
       {/* Floating musical notes */}
       <div className="absolute top-16 left-8 text-purple-200/40 animate-float">
         <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
@@ -147,22 +150,25 @@ export default function ProjectsPage() {
           <svg className="w-8 h-8 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
           </svg>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
-            My <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">Projects</span>
+          <p className="text-sm font-bold tracking-[0.25em] uppercase text-purple-600 dark:text-purple-400 mb-3">
+            Discography
+          </p>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+            The <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">Discography</span>
           </h1>
           <svg className="w-8 h-8 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
           </svg>
         </div>
         <div className="w-24 h-1 bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 mx-auto rounded-full mb-4"></div>
-        <p className="text-gray-700 text-lg font-medium">
-          Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'Project' : 'Projects'}
+        <p className="text-gray-700 dark:text-slate-300 text-lg font-medium">
+          Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'Track' : 'Tracks'} — every project, pressed to vinyl.
         </p>
       </div>
 
       {/* --- Filter / Tags Section --- */}
-      <div className="mb-16 p-6 md:p-8 bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-purple-100 shadow-lg">
-        <h2 className="text-sm font-semibold mb-6 text-gray-800 uppercase tracking-wide">
+      <div className="mb-16 p-6 md:p-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border-2 border-purple-100 dark:border-slate-700 shadow-lg">
+        <h2 className="text-sm font-semibold mb-6 text-gray-800 dark:text-slate-200 uppercase tracking-wide">
           Filter by Technology
         </h2>
         
@@ -173,7 +179,7 @@ export default function ProjectsPage() {
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border-2
               ${selectedTechs.length === 0 
                 ? 'bg-gradient-to-r from-purple-700 via-indigo-700 to-amber-700 text-white border-transparent shadow-lg scale-105' 
-                : 'bg-white text-gray-800 border-purple-200 hover:border-purple-400 hover:bg-purple-50'
+                : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 border-purple-200 dark:border-slate-600 hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-slate-700'
               }`}
           >
             All
@@ -189,7 +195,7 @@ export default function ProjectsPage() {
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border-2
                   ${isSelected
                     ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white border-transparent shadow-lg transform scale-105'
-                    : 'bg-white text-gray-800 border-purple-200 hover:bg-purple-50 hover:border-purple-400'
+                    : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 border-purple-200 dark:border-slate-600 hover:bg-purple-50 dark:hover:bg-slate-700 hover:border-purple-400'
                   }`}
               >
                 {tech}
@@ -230,12 +236,15 @@ export default function ProjectsPage() {
                 ) : null}
 
                 {/* Text Section */}
-                <div className="w-full md:w-1/2 flex flex-col justify-center bg-white/80 backdrop-blur-sm p-6 md:p-8 rounded-2xl border-2 border-purple-100 shadow-md">
-                  <div className="flex items-center gap-2 mb-4">
-                    <svg className="w-6 h-6 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-                    </svg>
-                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900">
+                <div className="w-full md:w-1/2 flex flex-col justify-center bg-white/80 dark:bg-slate-900/90 backdrop-blur-sm p-6 md:p-8 rounded-2xl border-2 border-purple-100 dark:border-slate-700 shadow-md">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-sm font-bold tracking-widest text-purple-600 dark:text-purple-400">
+                      {String(projects.indexOf(project) + 1).padStart(2, "0")}
+                    </span>
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <Equalizer />
+                    </span>
+                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
                       {project.name}
                     </h3>
                   </div>
@@ -244,14 +253,14 @@ export default function ProjectsPage() {
                     {project.tech.split(',').map((tech, techIndex) => (
                       <span 
                         key={techIndex}
-                        className="bg-gradient-to-r from-purple-100 via-indigo-100 to-amber-100 text-purple-900 text-xs font-semibold px-3 py-1.5 rounded-full border border-purple-300"
+                        className="bg-gradient-to-r from-purple-100 via-indigo-100 to-amber-100 dark:from-purple-900/60 dark:via-indigo-900/60 dark:to-amber-900/40 text-purple-900 dark:text-purple-100 text-xs font-semibold px-3 py-1.5 rounded-full border border-purple-300 dark:border-slate-600"
                       >
                         {tech.trim()}
                       </span>
                     ))}
                   </div>
 
-                  <ul className="list-disc pl-6 space-y-3 text-gray-800 mb-8 leading-relaxed text-lg font-medium">
+                  <ul className="list-disc pl-6 space-y-3 text-gray-800 dark:text-slate-300 mb-8 leading-relaxed text-lg font-medium">
                     {project.description.map((point, index) => (
                       <li key={index} className="marker:text-purple-600">{point}</li>
                     ))}
@@ -277,11 +286,11 @@ export default function ProjectsPage() {
           ))
         ) : (
           /* Empty State */
-          <div className="text-center py-20 bg-gradient-to-br from-purple-50/60 via-indigo-50/50 to-amber-50/60 rounded-2xl border-2 border-dashed border-purple-200">
+          <div className="text-center py-20 bg-gradient-to-br from-purple-50/60 via-indigo-50/50 to-amber-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-dashed border-purple-200 dark:border-slate-700">
             <svg className="w-16 h-16 mx-auto text-purple-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-gray-800 text-lg mb-4 font-medium">No projects match the selected filters.</p>
+            <p className="text-gray-800 dark:text-slate-200 text-lg mb-4 font-medium">No projects match the selected filters.</p>
             <button 
               onClick={() => setSelectedTechs([])}
               className="px-6 py-2 bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white rounded-lg hover:from-purple-700 hover:via-indigo-700 hover:to-amber-700 font-medium transition-all shadow-md hover:shadow-lg"
