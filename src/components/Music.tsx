@@ -1,4 +1,5 @@
 import Equalizer from "@/components/Equalizer";
+import NowPlaying from "@/components/NowPlaying";
 
 export default function Music() {
   return (
@@ -18,6 +19,11 @@ export default function Music() {
           <p className="text-gray-600 dark:text-slate-400 text-lg mt-4 max-w-2xl mx-auto">
             Code is the A-side. This is the flip side.
           </p>
+        </div>
+
+        {/* Live Spotify card: full-width strip above the two existing cards. */}
+        <div className="mb-6">
+          <NowPlaying />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
