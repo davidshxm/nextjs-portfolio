@@ -35,14 +35,14 @@ export default function Music() {
               </div>
               <h3 className="text-2xl md:text-3xl font-bold mb-4">Guitar covers, live on Instagram</h3>
               <p className="text-purple-100 leading-relaxed text-lg mb-4">
-                I play classical guitar and piano, arrange guitar covers, and sing.
-                Music is how I stay creative outside of code — arranging a cover
+                I play bass guitar, cello, play guitar covers, and sing.
+                Music is how I stay creative outside of code! I enjoy singing and play covers as it
                 is a lot like debugging a pipeline: listen closely, isolate the
                 part that isn&apos;t working, and play it again until it clicks.
               </p>
               <p className="text-purple-100 leading-relaxed">
                 My covers live on Instagram — come for a cover, stay for the
-                occasional piano.
+                occasional bass.
               </p>
             </div>
             <a

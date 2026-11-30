@@ -74,7 +74,7 @@ export default function AboutMe() {
               </p>
               <p>
                 When I&apos;m not coding, I&apos;m likely{" "}
-                <span className="font-semibold text-purple-600 dark:text-purple-400">arranging new guitar covers</span>,{" "}
+                <span className="font-semibold text-purple-600 dark:text-purple-400">playing guitar covers</span>,{" "}
                 <span className="font-semibold text-amber-600 dark:text-amber-400">singing</span>, or
                 staying active through sports. I believe maintaining a creative and
                 active lifestyle keeps my problem-solving skills sharp and my perspective fresh — much like how melody, rhythm, and harmony blend together.
