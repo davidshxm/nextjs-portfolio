@@ -23,14 +23,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen bg-gradient-to-br from-purple-50/50 via-indigo-50/40 to-amber-50/40 dark:from-slate-950 dark:via-[#0a0a1a] dark:to-slate-950 dark:text-slate-100">
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        {/* Dark is the default: only remove it if the visitor explicitly chose light. Runs before paint, so no light flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("stage-mode")==="light"){document.documentElement.classList.remove("dark")}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="flex flex-col min-h-screen bg-slate-50 dark:bg-[#0A0E14] dark:text-slate-100">
         <NavBar />
         <main className="flex-grow">{children}</main>
-        <footer className="bg-gradient-to-r from-purple-900 via-indigo-900 to-amber-900 text-white text-center py-8 border-t border-purple-800">
+        <footer className="bg-slate-950 text-slate-300 text-center py-8 border-t border-slate-800">
           <div className="max-w-6xl mx-auto px-4">
             <p className="text-lg font-bold mb-1">David Shim</p>
-            <p className="text-purple-200 text-sm mb-4">
+            <p className="text-slate-400 text-sm mb-4">
               Full-Stack Developer &amp; Musician
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mb-4 text-sm">
@@ -38,7 +46,7 @@ export default function RootLayout({
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-purple-100 hover:text-white transition-colors"
+                  className="text-slate-300 hover:text-white transition-colors"
                 >
                   {link.label}
                 </a>
@@ -47,17 +55,17 @@ export default function RootLayout({
                 href="/DavidShim-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-100 hover:text-white transition-colors"
+                className="text-slate-300 hover:text-white transition-colors"
               >
                 Resume
               </a>
             </div>
             <div className="flex items-center justify-center gap-2">
-              <span aria-hidden="true" className="text-purple-300">♪</span>
+              <span aria-hidden="true" className="text-sky-300">♪</span>
               <p className="text-gray-200 text-sm">
                 © {new Date().getFullYear()} David Shim. Designed &amp; Built by David Shim.
               </p>
-              <span aria-hidden="true" className="text-amber-300">♪</span>
+              <span aria-hidden="true" className="text-cyan-300">♪</span>
             </div>
           </div>
         </footer>

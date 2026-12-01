@@ -14,12 +14,12 @@ const LINKS = [
 export default function NavBar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
-  // Stage Mode: persist in localStorage, default to light.
+  // Stage Mode: persist in localStorage, default to dark.
   useEffect(() => {
     const stored = window.localStorage.getItem("stage-mode");
-    const dark = stored === "dark";
+    const dark = stored ? stored === "dark" : true;
     setIsDark(dark);
     document.documentElement.classList.toggle("dark", dark);
   }, []);
@@ -75,10 +75,10 @@ export default function NavBar() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setIsMobileMenuOpen(false);
               }}
-              className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white tracking-tight hover:text-purple-600 dark:hover:text-purple-300 transition-colors flex items-center gap-2"
+              className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white tracking-tight hover:text-sky-600 dark:hover:text-sky-300 transition-colors flex items-center gap-2"
             >
-              <span aria-hidden="true" className="text-purple-500">♪</span>
-              David <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">Shim</span>
+              <span aria-hidden="true" className="text-sky-500">♪</span>
+              David <span className="bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">Shim</span>
             </a>
           </div>
 
@@ -89,17 +89,17 @@ export default function NavBar() {
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => handleScroll(e, link.id)}
-                className="px-3 py-2 text-gray-800 dark:text-slate-200 hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-colors rounded-lg hover:bg-purple-50 dark:hover:bg-slate-800 relative group"
+                className="px-3 py-2 text-gray-800 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 font-medium transition-colors rounded-lg hover:bg-sky-50 dark:hover:bg-slate-800 relative group"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-amber-600 group-hover:w-full transition-all duration-300"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
             <a
               href="/DavidShim-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 px-4 py-2 bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all"
+              className="ml-2 px-4 py-2 bg-sky-600 text-white text-sm font-semibold rounded-full shadow-md hover:shadow-lg transition-all"
             >
               Download Resume
             </a>
@@ -107,7 +107,7 @@ export default function NavBar() {
               onClick={toggleStageMode}
               aria-label={isDark ? "Switch to light mode" : "Switch to Stage Mode (dark)"}
               title={isDark ? "Light mode" : "Stage Mode"}
-              className="ml-2 p-2 rounded-full text-gray-700 dark:text-amber-300 hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors"
+              className="ml-2 p-2 rounded-full text-gray-700 dark:text-cyan-300 hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors"
             >
               {isDark ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,7 +126,7 @@ export default function NavBar() {
             <button
               onClick={toggleStageMode}
               aria-label={isDark ? "Switch to light mode" : "Switch to Stage Mode (dark)"}
-              className="p-2 rounded-full text-gray-700 dark:text-amber-300 hover:bg-purple-50 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-full text-gray-700 dark:text-cyan-300 hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors"
             >
               {isDark ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,7 +163,7 @@ export default function NavBar() {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleScroll(e, link.id)}
-                  className="px-4 py-3 text-gray-800 dark:text-slate-200 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-slate-800 font-medium transition-colors rounded-lg"
+                  className="px-4 py-3 text-gray-800 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-800 font-medium transition-colors rounded-lg"
                 >
                   {link.label}
                 </a>
@@ -172,7 +172,7 @@ export default function NavBar() {
                 href="/DavidShim-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 text-center bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white font-semibold rounded-lg"
+                className="px-4 py-3 text-center bg-sky-600 text-white font-semibold rounded-lg"
               >
                 Download Resume
               </a>

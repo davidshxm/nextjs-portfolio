@@ -48,10 +48,10 @@ export default function NowPlaying() {
   // Loading: neutral placeholder, no invented track.
   if (!data) {
     return (
-      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-purple-100 dark:border-slate-800 shadow-md flex items-center gap-5">
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-purple-200 via-indigo-200 to-amber-200 dark:from-slate-800 dark:to-slate-700 shrink-0 animate-pulse" />
+      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-md flex items-center gap-5">
+        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-sky-200 dark:bg-slate-800 shrink-0 animate-pulse" />
         <div>
-          <p className="text-sm font-bold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-1">
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-400 mb-1">
             Now Playing
           </p>
           <p className="text-gray-600 dark:text-slate-400 text-lg">Tuning in…</p>
@@ -63,14 +63,14 @@ export default function NowPlaying() {
   // Spotify not configured yet: tasteful placeholder, no error stack.
   if (!data.configured) {
     return (
-      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-purple-100 dark:border-slate-800 shadow-md flex flex-col sm:flex-row sm:items-center gap-5">
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-amber-600 shrink-0 flex items-center justify-center">
+      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-md flex flex-col sm:flex-row sm:items-center gap-5">
+        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-sky-600 shrink-0 flex items-center justify-center">
           <span className="text-3xl" aria-hidden="true">
             ♪
           </span>
         </div>
         <div className="flex-1">
-          <p className="text-sm font-bold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-1">
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-400 mb-1">
             Now Playing
           </p>
           <p className="text-gray-900 dark:text-white text-lg font-semibold">
@@ -84,7 +84,7 @@ export default function NowPlaying() {
           href="https://open.spotify.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sky-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all shrink-0"
         >
           Open Spotify
         </a>
@@ -95,10 +95,10 @@ export default function NowPlaying() {
   // Configured but no track available (e.g. Spotify unreachable / no history).
   if (!data.title) {
     return (
-      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-purple-100 dark:border-slate-800 shadow-md flex items-center gap-5">
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-purple-200 via-indigo-200 to-amber-200 dark:from-slate-800 dark:to-slate-700 shrink-0" />
+      <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-md flex items-center gap-5">
+        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-sky-200 dark:bg-slate-800 shrink-0" />
         <div>
-          <p className="text-sm font-bold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-1">
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-400 mb-1">
             Now Playing
           </p>
           <p className="text-gray-600 dark:text-slate-400 text-lg">
@@ -115,7 +115,7 @@ export default function NowPlaying() {
       : 0;
 
   return (
-    <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-purple-100 dark:border-slate-800 shadow-md flex flex-col sm:flex-row sm:items-center gap-5">
+    <div className="p-6 md:p-8 bg-white dark:bg-slate-900 rounded-2xl border border-sky-100 dark:border-slate-800 shadow-md flex flex-col sm:flex-row sm:items-center gap-5">
       {data.albumImageUrl ? (
         // Plain img: Spotify album art is an external URL with no fixed domain allow-list.
         // eslint-disable-next-line @next/next/no-img-element
@@ -125,7 +125,7 @@ export default function NowPlaying() {
           className="w-16 h-16 md:w-20 md:h-20 rounded-xl object-cover shadow-md shrink-0"
         />
       ) : (
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-amber-600 shrink-0 flex items-center justify-center">
+        <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl bg-sky-600 shrink-0 flex items-center justify-center">
           <span className="text-3xl text-white" aria-hidden="true">
             ♪
           </span>
@@ -146,7 +146,7 @@ export default function NowPlaying() {
               <Equalizer />
             </>
           ) : (
-            <p className="text-sm font-bold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400">
+            <p className="text-sm font-bold tracking-[0.2em] uppercase text-sky-600 dark:text-sky-400">
               Last played
             </p>
           )}
@@ -168,9 +168,9 @@ export default function NowPlaying() {
 
         {data.isPlaying && data.durationMs ? (
           <div className="mt-3">
-            <div className="h-1.5 rounded-full bg-purple-100 dark:bg-slate-800 overflow-hidden">
+            <div className="h-1.5 rounded-full bg-sky-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 transition-all duration-1000"
+                className="h-full rounded-full bg-sky-600 transition-all duration-1000"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -186,7 +186,7 @@ export default function NowPlaying() {
           href={data.songUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-amber-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sky-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all shrink-0"
         >
           Listen on Spotify
         </a>

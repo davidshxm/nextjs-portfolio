@@ -1,11 +1,11 @@
 const heights = [14, 22, 10, 26, 16];
 const delays = [0, 0.15, 0.3, 0.1, 0.25];
 const colors = [
-  "bg-purple-500",
-  "bg-indigo-500",
-  "bg-amber-500",
-  "bg-purple-500",
-  "bg-indigo-500",
+  "bg-sky-500",
+  "bg-cyan-400",
+  "bg-sky-400",
+  "bg-cyan-500",
+  "bg-sky-500",
 ];
 
 /** Pure-CSS animated equalizer: 5 bars, no dependencies. */
