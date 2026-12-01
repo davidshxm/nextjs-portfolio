@@ -1,5 +1,5 @@
 import Image from "next/image";
-import myProfilePic from '../assets/DavidShim.JPG';
+import myProfilePic from '../assets/DavidShim.jpg';
 
 const COURSEWORK = [
   "Data Structures and Algorithms",
